@@ -1,0 +1,7 @@
+{
+  "name": "Sruthi Gents PG - Gents Accommodation in Bangalore",
+  "description": "A gents-only paying guest accommodation in Jogupalya, Bangalore, offering quality living with modern amenities.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

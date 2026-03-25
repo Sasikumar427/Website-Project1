@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "An enquiry from a potential resident.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the enquirer." },
+        "phone": { "type": "string", "description": "Phone number of the enquirer." },
+        "roomType": { "type": "string", "description": "The room type they are interested in." },
+        "message": { "type": "string", "description": "Optional message from the enquirer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the lead was created." }
+      },
+      "required": ["name", "phone", "roomType", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Enquiries from potential residents."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    }
+  }
+}
